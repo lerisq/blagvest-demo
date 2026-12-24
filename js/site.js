@@ -85,7 +85,7 @@ all('.rotator').forEach(root=>{
 const panes=all('.tab-pane'),search=one('#find');
 if(panes.length){
   const tabs=all('.menu_price a[href^="#"]');
-  const normal=str=>str.toLowerCase().replaceAll('ё','е').trim();
+  const normal=str=>str.toLowerCase().replaceAll('ё','е').replace(/допл/g,'доппл').replace(/(\d)\s*[-–]\s*(?=\d)/g,'$1–').trim();
   const initialOpen=all('details:not(.about-copy)[open]');
   function selectTab(scroll=false){
     const target=document.getElementById(location.hash.slice(1).replace(/^tab_/,''));
@@ -96,8 +96,13 @@ if(panes.length){
     for(const pane of panes){
       const rows=all('tr',pane);
       for(const row of rows){
-        row.hidden=!!query&&!normal(row.textContent+' '+(one('summary',row.closest('details')||row)?.textContent||'')).includes(query);
+        const category=row.closest('.scan-offer')?' УЗИ в акушерстве акция':'';
+        const aliases=row.id==='limbs-cost'?' УЗИ вен нижних конечностей':'';
+        row.hidden=!!query&&!normal(row.textContent+' '+(one('summary',row.closest('details')||row)?.textContent||'')+category+aliases).includes(query);
         if(!row.hidden)count++;
+      }
+      for(const section of all('.scan-offer,.scan-standard',pane)){
+        section.hidden=!!query&&!one('tr:not([hidden])',section);
       }
       for(const group of all('details:not(.about-copy)',pane)){
         group.hidden=!!query&&!one('tr:not([hidden])',group);

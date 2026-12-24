@@ -793,8 +793,20 @@ summary:hover{color:var(--rose)}
 .topic-heading img{width:clamp(200px,28vw,290px);aspect-ratio:15/7;object-fit:cover;border-radius:4px;flex:none}
 .topic-heading:target,.tab-pane{scroll-margin-top:20px}
 /* When a detail is open, keep its photo beside the heading and use text links above. */
-:is(#pelvis,#women):not(:target) img,main:has(:is(#pelvis,#women):target)>.gallery img{display:none}
-main:has(:is(#pelvis,#women):target)>.gallery .thumbnail{display:grid;grid-template-columns:1fr;align-items:center}
+main>.reading>.topic-heading:not(:target) img,main:has(.reading>.topic-heading:target)>.gallery img{display:none}
+main:has(.reading>.topic-heading:target)>.gallery .thumbnail{display:grid;grid-template-columns:1fr;align-items:center}
+.scan-jump{margin:20px auto}
+.scan-info,.view-service6 .reading+.reading{border-top:1px solid var(--rule)}
+.scan-info h3{text-align:left;margin:18px 0 8px}
+.scan-info h2:not(:first-child){border-top:1px solid var(--rule);padding-top:24px}
+.scan-offer,.scan-standard{max-width:940px;margin:20px auto 30px}
+.scan-offer h3,.scan-standard h3{margin:0 0 14px;font-size:24px}
+.scan-offer h3{color:var(--rose)}
+.scan-offer .prices,.scan-standard .prices{width:100%}
+.scan-offer .prices tr:nth-child(odd){background:#fff5f7}
+.scan-offer p{font-size:15px;text-align:center;color:#506376}
+.scan-offer .price{white-space:nowrap;width:clamp(94px,24%,215px)}
+.scan-info .urgent{background:#fff5f7;border-left:3px solid var(--rose);padding:12px 16px}
 @media(max-width:620px){
   .topic-heading{flex-direction:column;gap:14px}
   .topic-heading img{width:min(100%,330px)}
