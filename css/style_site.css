@@ -556,6 +556,9 @@ dialog .book{margin-top:18px}
 #viewer img{max-width:90vw;max-height:80dvh;width:auto;margin:auto}
 #viewer img[src*="doctor"]{width:min(70vw,250px)}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(min-width:760px){
+  :is(#service6,.view-service6 main)>.gallery>.thumbnail:last-child:nth-child(3n+1){grid-column:2}
+}
 .thumbnail{display:block;padding:4px;border:1px solid var(--rule);border-radius:5px;text-decoration:none;color:#253342;height:100%}
 .thumbnail img{width:100%;aspect-ratio:15/7;object-fit:cover}
 .caption{padding:14px 11px 12px}
