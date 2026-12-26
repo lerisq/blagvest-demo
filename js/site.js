@@ -86,10 +86,10 @@ const panes=all('.tab-pane'),search=one('#find');
 if(panes.length){
   const tabs=all('.menu_price a[href^="#"]');
   const normal=str=>str.toLowerCase().replaceAll('ё','е').replace(/допл/g,'доппл').replace(/(\d)\s*[-–]\s*(?=\d)/g,'$1–').trim();
-  const initialOpen=all('details:not(.about-copy)[open]');
+  const initialOpen=all('details[open]');
   function selectTab(scroll=false){
     const target=document.getElementById(location.hash.slice(1).replace(/^tab_/,''));
-    const current=target?.id==='complex' ? null :
+    const current=
       target?.closest('.tab-pane')||one('.tab-pane[data-default]')||panes[0];
     const query=normal(search?.value||'');
     let count=0;
@@ -104,7 +104,7 @@ if(panes.length){
       for(const section of all('.scan-offer,.scan-standard',pane)){
         section.hidden=!!query&&!one('tr:not([hidden])',section);
       }
-      for(const group of all('details:not(.about-copy)',pane)){
+      for(const group of all('details',pane)){
         group.hidden=!!query&&!one('tr:not([hidden])',group);
         group.open=query?!group.hidden:group===target||initialOpen.includes(group);
       }
@@ -119,7 +119,7 @@ if(panes.length){
   }
   search?.addEventListener('input',()=>selectTab());
   function visit(){
-    if(location.hash&&!/^#(?:tab_)?tab\d+$|^#collapse\d+$|^#complex$/.test(location.hash))return;
+    if(location.hash&&!/^#(?:tab_)?tab\d+$|^#collapse\d+$|^(?:#complex|#tab_overview|#pregnancy)$/.test(location.hash))return;
     if(search)search.value='';
     selectTab(true);
   }
